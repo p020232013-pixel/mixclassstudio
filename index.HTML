@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIXCLASS STUDIO - NIGHT CLUB VIBES</title>
+
+    <style>
+        /* -------------------------- */
+        /* ESTILOS BASE Y DE ANTRÓ    */
+        /* -------------------------- */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a0b2e, #2d1b44);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ANIMACIONES MEJORADAS */
+        @keyframes flotando {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes arcoiris {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes zoomSuave {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes brillo {
+            0% { box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+            50% { box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; }
+            100% { box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* HEADER ESTILO ANTRÓ */
+        header {
+            text-align: center;
+            background: linear-gradient(90deg, #6a11cb, #2575fc, #ff0080);
+            color: white;
+            padding: 35px 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: girar 20s linear infinite;
+            z-index: 0;
+        }
+
+        h1, h3, .logos-secundarios, .logo-principal {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TÍTULO CON EFECTO NEÓN */
+        h1 {
+            font-size: 50px;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #ff0080, #00ffff, #ffff00, #ff0080);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            animation: flotando 1.2s infinite cubic-bezier(0.8, -0.6, 0.2, 1.6),
+                       arcoiris 4s infinite linear;
+        }
+
+        /* SLOGAN */
+        h3 {
+            font-size: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid #ff0080;
+            box-shadow: 0 0 15px #ff0080;
+        }
+
+        /* LOGOS */
+        .logos-secundarios {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .logos-secundarios img {
+            width: 70px;
+            height: auto;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-principal {
+            width: 250px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 3px solid #6a11cb;
+            box-shadow: 0 0 20px #6a11cb;
+            transition: transform 0.5s ease;
+            animation: brillo 3s infinite;
+        }
+
+        .logo-principal:hover {
+            transform: scale(1.05);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(20, 10, 40, 0.8);
+            padding: 30px;
+            border-radius: 25px;
+            margin-top: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 40px rgba(106, 17, 203, 0.6);
+            border: 1px solid #6a11cb;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #00ffff;
+            text-align: center;
+            font-size: 32px;
+            text-shadow: 0 0 10px #00ffff;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff0080, #00ffff);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* TARJETAS DE BEBIDAS */
+        .bebida {
+            margin-bottom: 40px;
+            background: linear-gradient(145deg, rgba(42, 15, 84, 0.9), rgba(25, 10, 50, 0.9));
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid #ff0080;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .bebida:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.7);
+        }
+
+        .bebida::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff0080, #00ffff, #ff0080);
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0.3;
+            border-radius: 30px;
+        }
+
+        .bebida h3 {
+            color: #ffff00;
+            font-size: 24px;
+            margin-top: 0;
+            text-shadow: 0 0 5px #ffff00;
+            background: none;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            display: inline-block;
+        }
+
+        /* CONTENEDOR DE IMAGEN (ya no hay video) */
+        .media-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .drink-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #00ffff;
+            border: 2px solid #00ffff;
+            animation: zoomSuave 2s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            flex-shrink: 0;
+        }
+
+        /* PRECIOS ACTUALIZADOS */
+        .precios {
+            background: linear-gradient(90deg, #ff0080, #6a11cb);
+            padding: 12px 20px;
+            border-radius: 15px;
+            width: fit-content;
+            margin-top: 15px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.7);
+            font-size: 18px;
+            animation: brillo 4s infinite;
+        }
+
+        /* BOTÓN DE INTEGRANTES */
+        .contenedor > button { 
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            padding: 15px 25px;
+            border: none;
+            color: white;
+            border-radius: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(106, 17, 203, 0.7);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contenedor > button:hover {
+            background: linear-gradient(90deg, #ff0080, #6a11cb);
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.8);
+        }
+
+        /* CUADRO DE INTEGRANTES */
+        #integrantes {
+            display: none;
+            background: rgba(30, 15, 60, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        #integrantes h3 {
+            color: #00ffff;
+            text-align: center;
+            margin-top: 0;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+
+        #integrantes ul {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 0;
+        }
+
+        #integrantes li {
+            background: rgba(255, 0, 128, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            list-style: none;
+            border: 1px solid #ff0080;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .media-container {
+                flex-direction: column;
+            }
+            
+            .drink-img {
+                width: 100%;
+                height: auto;
+            }
+            
+            #integrantes ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+    <script>
+        // Función para mostrar/ocultar integrantes
+        function mostrarIntegrantes() {
+            var info = document.getElementById("integrantes");
+            info.style.display = info.style.display === "none" ? "block" : "none";
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>MIXCLASS STUDIO</h1>
+    <h3>"Creatividad en cada trago."</h3>
+    
+    <div class="logos-secundarios">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvc92wVDaSiLDVDsGTFj9WSduN-J_c5rYtDA&s" alt="Logo COBAEJ">
+    </div>
+
+    <img class="logo-principal" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXwARBhJSfIy157_2FOoiViaj2ff1mcsxK2g&s" alt="Logo Principal MIXCLASS STUDIO">
+</header>
+
+<div class="contenedor">
+
+    <h2>🍹 Menú de Bebidas Sin Alcohol</h2>
+
+    <div class="bebida">
+        <h3>✨ Mojito sin alcohol</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://7diasdesabor.com/wp-content/uploads/2021/09/e2fd6c275087018e9c33c8958f4e1335.jpg" alt="Mojito sin alcohol">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Hierbabuena</li>
+            <li>Jugo de limón</li>
+            <li>Agua mineral</li>
+            <li>Azúcar o jarabe natural</li>
+        </ul>
+        <b>Preparación:</b> Machacar la hierbabuena con limón y azúcar, agregar hielo y agua mineral.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <div class="bebida">
+        <h3>✨ San Francisco</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnHNuyEprXwWZtEXYwucStELJPd7NhzmCWkw&s" alt="San Francisco">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Jugo de naranja</li>
+            <li>Jugo de piña</li>
+            <li>Granadina</li>
+            <li>Refresco de limón</li>
+        </ul>
+        <b>Preparación:</b> Mezclar jugos, agregar hielo y granadina.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <div class="bebida">
+        <h3>✨ Shirley Temple</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtvsQKg0eqzF6ObDM-ThD-PdGSuKXcbP2PNQ&s" alt="Shirley Temple">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Refresco de limón</li>
+            <li>Granadina</li>
+            <li>Cerezas (opcional)</li>
+        </ul>
+        <b>Preparación:</b> Servir refresco con hielo y añadir granadina.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <div class="bebida">
+        <h3>✨ Mocktail Blue Lagoon</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzR_HnHqxftEw6yoVthniQoXfOcCKKCfLhuw&s" alt="Mocktail Blue Lagoon">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Limonada</li>
+            <li>Sirope azul</li>
+            <li>Agua mineral</li>
+        </ul>
+        <b>Preparación:</b> Mezclar limonada, sirope azul y agua mineral.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <div class="bebida">
+        <h3>✨ Caipirinha sin alcohol</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsgrhktTHwNNWuIwqDD0huuxfhJj3tg62NmQ&s" alt="Caipirinha sin alcohol">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Limón</li>
+            <li>Azúcar</li>
+            <li>Agua mineral</li>
+        </ul>
+        <b>Preparación:</b> Machacar limón con azúcar y agregar agua mineral.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <div class="bebida">
+        <h3>✨ Watermelon Refresher</h3>
+        <div class="media-container">
+            <img class="drink-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR48klXdOeYCEwRlfv01strAlFSWm_gnxxxZw&s" alt="Watermelon Refresher">
+        </div>
+        <b>Ingredientes:</b>
+        <ul>
+            <li>Sandía licuada</li>
+            <li>Limón</li>
+            <li>Agua mineral</li>
+        </ul>
+        <b>Preparación:</b> Licuar sandía fresca, mezclar con limón y agua mineral.
+        <div class="precios">Mini $20 | Chico $30 | Mediano $40 | Grande $50</div>
+    </div>
+
+    <button onclick="mostrarIntegrantes()">VER INTEGRANTES DEL EQUIPO</button>
+
+    <div id="integrantes">
+        <h3>👥 Integrantes del Equipo</h3>
+        <ul>
+            <li>MAYELA CANALES</li>
+            <li>EDUARDO GARCIA</li>
+            <li>NANCI PALOMERA</li>
+            <li>JOSE LUIS TORRES</li>
+            <li>JOANNE GORGONIO</li>
+            <li>IGNACIO MEZA</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
